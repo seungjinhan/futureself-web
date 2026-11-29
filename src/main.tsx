@@ -12,6 +12,7 @@ import { applyLayout, applyTheme, isLayout, isTheme } from "./lib/theme";
 import { ENTRY_TYPES, type HomeData } from "./lib/types";
 import "./styles.css";
 import "./tossStyles";
+import "./styles.admin.css";
 
 watchErrors();
 // 웹판은 넓은 화면에서 가운데 휴대폰 폭으로 보여줘요(styles.css의 .is-web).
@@ -47,8 +48,7 @@ createRoot(document.getElementById("root")!).render(
     <I18nProvider initial={isLanguage(language) ? language : matchLanguage(deviceLocale())}>
       <ToastProvider>
         <GlobalProgress />
-        {/* 웹판에는 관리자 기능이 없어서 AdminProvider(관리자 로그인 복원)를 넣지 않아요. useAdmin()은 늘 관리자가 아니에요. */}
-        {IS_WEB ? app : <AdminProvider>{app}</AdminProvider>}
+        <AdminProvider>{app}</AdminProvider>
       </ToastProvider>
     </I18nProvider>
   </StrictMode>,

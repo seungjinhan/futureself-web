@@ -6,9 +6,7 @@ import { TOSS_MESSAGES } from "./tossMessages";
 
 const SRC = new URL("..", import.meta.url).pathname;
 /** 웹판 빌드에서 빠지는 토스판 전용 파일이에요. */
-const TOSS_ONLY = ["components/AdminCommentsScreen.tsx", "components/AdminEntriesScreen.tsx", "components/AdminLoginScreen.tsx", "components/DesignScreen.tsx", "components/EntryFormScreen.tsx", "admin.tsx"];
-/** 웹판에도 있는 파일이지만 `!IS_WEB`로 막힌 곳에서만 쓰는 글자예요(더보기 관리자 영역, 상세의 수정 버튼, 로그아웃 알림). "adminLogin"은 화면 이름으로도 써요. */
-const GATED = ["adminSection", "logout", "loggedOut", "adminComments", "adminYoutube", "adminBook", "adminSns", "editEntry", "adminLogin"];
+const TOSS_ONLY = ["components/DesignScreen.tsx"];
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(join(SRC, dir), { withFileTypes: true }).flatMap((entry) => {
@@ -31,7 +29,7 @@ describe("토스판 전용 글자(tossMessages.ts)", () => {
     const webFiles = sourceFiles("").filter((file) => !TOSS_ONLY.includes(file) && !file.startsWith("i18n/"));
     const misuse = webFiles.flatMap((file) => {
       const text = readFileSync(join(SRC, file), "utf8");
-      return tossKeys.filter((key) => !GATED.includes(key) && new RegExp(`["\`]${key}["\`]`).test(text)).map((key) => `${file}: ${key}`);
+      return tossKeys.filter((key) => new RegExp(`["\`]${key}["\`]`).test(text)).map((key) => `${file}: ${key}`);
     });
     expect(misuse).toEqual([]);
   });

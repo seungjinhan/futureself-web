@@ -1,0 +1,192 @@
+/* 관리자 화면(로그인·기록 입력·댓글 승인)의 스타일이에요. 토스판과 웹판이 함께 써요. */
+
+/* ---------- 관리자 로그인 ---------- */
+
+.login-note {
+  margin-bottom: 22px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login .btn-danger.block {
+  margin-top: 8px;
+}
+
+.admin .input:focus {
+  border-color: var(--admin);
+}
+
+.field {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field-label small {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.star-picker {
+  display: flex;
+  gap: 4px;
+  color: var(--star-empty);
+}
+
+.star-picker .is-on {
+  color: var(--star);
+}
+
+.tag-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.tag-box:focus-within {
+  border-color: var(--admin);
+}
+
+.tag-field {
+  min-width: 80px;
+  flex: 1;
+  height: 34px;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.tag-field:focus-visible {
+  outline: none;
+}
+
+.chip.removable {
+  background: var(--admin);
+}
+
+.suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.suggest-label {
+  margin-right: 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.delete-entry {
+  display: block;
+  margin: 20px auto 0;
+}
+
+.form .btn-danger.block,
+.form .btn-outline.block {
+  margin-top: 8px;
+}
+
+/* ---------- 댓글 승인 ---------- */
+
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+}
+
+.notice-icon {
+  display: flex;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--admin-soft);
+  color: var(--admin);
+}
+
+.notice-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.notice-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notice-title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-title small {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.notice-time {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.notice-sub {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.notice-bubble {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 4px var(--r-md) var(--r-md) var(--r-md);
+  background: var(--surface-2);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}

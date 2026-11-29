@@ -351,6 +351,13 @@ button.is-busy:disabled {
   font-weight: 700;
 }
 
+/* 연속으로 눌러도 글자가 선택되거나 화면이 확대되지 않아요. */
+.page-title.is-tappable {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
 .page-title.danger,
 .section-title.danger {
   color: var(--admin);

@@ -1,4 +1,5 @@
 import type { Language } from "./languages";
+import { ADMIN_MESSAGES, type AdminMessages } from "./adminMessages";
 import { TOSS_MESSAGES, type TossMessages } from "./tossMessages";
 
 const ko = {
@@ -83,11 +84,11 @@ const ko = {
   appLinkNote: "토스에서 더 편하게 봐요",
   appLinkButton: "앱 바로가기",
   appOnlyTitle: "앱에서 쓸 수 있어요",
-  appOnlyNote: "언어, 디자인, 관리자 같은 추가 기능은 토스 앱의 퓨처셀프에서 쓸 수 있어요.",
+  appOnlyNote: "언어, 디자인 같은 추가 기능은 토스 앱의 퓨처셀프에서 쓸 수 있어요.",
 };
 
-/** 토스판 전용 화면(관리자·디자인)의 글자는 tossMessages.ts에 있어요. 웹판에서는 빈 묶음으로 바뀌어요. */
-export type Messages = typeof ko & TossMessages;
+/** 관리자 화면의 글자는 adminMessages.ts에 있어요. 토스판 전용 화면(디자인)의 글자는 tossMessages.ts에 있고, 웹판에서는 빈 묶음으로 바뀌어요. */
+export type Messages = typeof ko & AdminMessages & TossMessages;
 
 const en: typeof ko = {
   appName: "FutureSelf",
@@ -171,7 +172,7 @@ const en: typeof ko = {
   appLinkNote: "Easier to use in Toss",
   appLinkButton: "Open app",
   appOnlyTitle: "Available in the app",
-  appOnlyNote: "Extra features like language, design, and admin are available in FutureSelf on the Toss app.",
+  appOnlyNote: "Extra features like language and design are available in FutureSelf on the Toss app.",
 };
 
-export const MESSAGES: Record<Language, Messages> = { ko: { ...ko, ...TOSS_MESSAGES.ko }, en: { ...en, ...TOSS_MESSAGES.en } };
+export const MESSAGES: Record<Language, Messages> = { ko: { ...ko, ...ADMIN_MESSAGES.ko, ...TOSS_MESSAGES.ko }, en: { ...en, ...ADMIN_MESSAGES.en, ...TOSS_MESSAGES.en } };
