@@ -1,12 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import type { Messages } from "../i18n/messages";
 import { addComment, ApiError, deleteComment, fetchEntry, fetchMyComments } from "../lib/api";
 import { fill, formatDate, formatShortTime } from "../lib/format";
 import { SUPPORT_EMAIL } from "../lib/links";
+import { markdownToHtml } from "../lib/markdown";
 import { logEvent, openExternal } from "../lib/platform";
 import { MAX_COMMENT, type Comment, type Entry } from "../lib/types";
 import { ConfirmSheet, EntryThumb, LoadFailed, ProgressBadge, Segmented, Spinner, Stars, useToast } from "./common";
+
+/** 요약을 마크다운으로 그려요(lib/markdown.ts). 링크는 앱 밖(토스: 외부 브라우저, 웹: 새 탭)에서 열어요. */
+function Summary({ text }: { text: string }) {
+  const html = useMemo(() => markdownToHtml(text), [text]);
+  const openLink = (event: MouseEvent<HTMLDivElement>) => {
+    const link = (event.target as HTMLElement).closest("a");
+    if (!link) return;
+    event.preventDefault();
+    openExternal(link.href);
+  };
+  return <div className="summary markdown" onClick={openLink} dangerouslySetInnerHTML={{ __html: html }} />;
+}
 
 const COMMENT_ERRORS: Record<string, keyof Messages> = {
   empty: "errorEmpty",
@@ -212,7 +225,7 @@ export function DetailScreen({ entryId, initial, isAdmin, onTag, onEdit }: Props
         ) : status === "error" && entry.summary === undefined ? (
           <LoadFailed onRetry={load} />
         ) : (
-          entry.summary ? <p className="summary">{entry.summary}</p> : <p className="empty small">{t("emptySummary")}</p>
+          entry.summary ? <Summary text={entry.summary} /> : <p className="empty small">{t("emptySummary")}</p>
         )
       ) : (
         <Comments entryId={entry.id} approved={approved} onCountChange={(delta) => setCountDelta((v) => v + delta)} />
